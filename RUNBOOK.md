@@ -62,3 +62,15 @@ Stories (`create_story`) go one by one. Log every publish in `posted.log` as usu
   headlines in `items`, one `item` slide per story (`kicker`, `title`, `big`, `big_label`, `desc`,
   `why` as «شنو يعني لك؟», `source`), a closing `list` or cover pointing to the 9:00 م podcast, plus one
   `story` slide published as a story after the carousel.
+
+## Ongoing stories to follow (check on every run, daily and breaking)
+- **US sanctions on Iraq (OFAC)** — added 2026-11-28 at the user's request; first story was
+  «173 اسماً مرتبطاً بالعراق بقائمة العقوبات» (posted.log 2026-11-28 23:00). Every run, search for
+  new developments and publish any genuinely new one as a «عاجل» story (tag «عقوبات أميركية»):
+  new OFAC/Treasury designations or delistings of Iraqi people, banks, exchange or oil companies
+  (home.treasury.gov press releases, ofac.treasury.gov recent actions); CBI measures in response
+  (banks barred from the dollar auction, frozen accounts); statements by listed banks/companies;
+  impact on the dollar rate. Sources: Treasury/OFAC, CBI, Rudaw, Shafaq, INA, Alsumaria, Reuters,
+  and almasrafi (المصرفي) for Iraqi banking news, cross-checked with one more source.
+  Do not repost the overall 173 figure; only new facts. Say «عقوبات جديدة» only when the
+  designation is actually dated today. Neutral wording, no accusations beyond what Treasury states.

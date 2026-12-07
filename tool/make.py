@@ -11,6 +11,8 @@ OUT = pathlib.Path(sys.argv[2]); PREFIX = sys.argv[3] if len(sys.argv) > 3 else 
 CHROME = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chromium-browser")
 ROTATION = ["navy", "lime", "split", "light"]
 NAVY, INK, LIME = "#150873", "#1F0E8B", "#D3D83E"
+# Website footer on every story (user request, Dec 2026). Change here if the domain changes.
+SITE = data.get("site", "WWW.DINARY.IQ")
 
 import base64
 def furl(path):
@@ -40,9 +42,10 @@ h1{{font-size:82px;font-weight:700;line-height:1.25}}
 .note{{border-radius:32px;padding:30px 36px}}
 .note b{{display:block;font-size:32px;font-weight:700}}
 .note span{{font-size:32px;font-weight:600;line-height:1.55}}
-.foot{{position:absolute;bottom:210px;right:80px;left:80px;display:flex;justify-content:space-between;align-items:center;z-index:3}}
-.foot .src{{font-size:27px;opacity:.85}}
-.foot .h{{font-size:28px;font-weight:600;direction:ltr}}
+.foot{{position:absolute;bottom:250px;right:80px;left:80px;display:flex;flex-direction:column;align-items:center;gap:14px;z-index:3}}
+.foot .src{{align-self:stretch;font-size:26px;opacity:.85;text-align:right}}
+.foot .site{{font-size:34px;font-weight:600;letter-spacing:4px;direction:ltr}}
+.foot .line{{width:820px;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,var(--acc) 15%,var(--acc) 85%,transparent)}}
 
 /* navy */
 .navy{{background:{NAVY}}}
@@ -79,7 +82,7 @@ h1{{font-size:82px;font-weight:700;line-height:1.25}}
 .split .big{{font-size:170px;color:{INK}}} .split .big.word{{font-size:150px}}
 .split .body{{color:{INK}}}
 .split .note{{background:#EEECFA;color:{INK}}}
-.split .foot{{color:{INK}}}
+.split .foot{{color:{INK}}} .split .foot .line{{background:linear-gradient(90deg,transparent,{INK} 15%,{INK} 85%,transparent)}}
 
 /* quote */
 .quote{{background:{INK}}}
@@ -112,7 +115,7 @@ def frame(theme, inner, src=""):
     return f'''<body class="{theme}">{DECOR[theme]}
 <div class="logo"><div class="mark"><i></i></div><b>DINARY</b></div>
 <div class="wrap">{inner}</div>
-<div class="foot"><div class="src">{src}</div><div class="h">{data["handle"]}</div></div></body>'''
+<div class="foot">{f'<div class="src">{src}</div>' if src else ''}<div class="site">{SITE}</div><div class="line"></div></div></body>'''
 
 def head(i, n):
     count = f"{i+1}/{len(data['news'])} · " if len(data["news"]) > 1 else ""
